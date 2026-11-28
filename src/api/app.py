@@ -53,5 +53,5 @@ async def predict(file: UploadFile = File(...)) -> dict:
         result = get_predictor().predict(data)
     except Exception as e:  # noqa: BLE001
         logger.exception("inference failed")
-        raise HTTPException(status_code=500, detail=str(e))
+        raise HTTPException(status_code=500, detail=str(e)) from e
     return result.to_dict()

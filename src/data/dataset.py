@@ -12,8 +12,8 @@ The directory layout expected on disk is::
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from pathlib import Path
-from typing import Sequence
 
 import numpy as np
 import torch
@@ -85,7 +85,7 @@ def stratified_split(
         by_class.setdefault(s[1], []).append(s)
 
     train, val, test = [], [], []
-    for label, items in by_class.items():
+    for items in by_class.values():
         idx = rng.permutation(len(items))
         n_train = int(len(items) * train_frac)
         n_val = int(len(items) * val_frac)
